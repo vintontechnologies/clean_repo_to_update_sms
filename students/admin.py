@@ -3,7 +3,11 @@ from django.http import HttpResponse
 
 from openpyxl import Workbook
 from reportlab.pdfgen import canvas
+from django.contrib import admin
 
+admin.site.site_header = "Matanomane Admin"
+admin.site.site_title = "Matanomane Admin Portal"
+admin.site.index_title = "Matanomane School Management System"
 import csv
 
 from .models import (
