@@ -1,0 +1,394 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Daily Attendance{% endblock %}
+{% block page_title %}Daily Attendance{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h3 class="fw-bold text-primary mb-1">
+                        <i class="bi bi-calendar-check-fill"></i>
+                        Attendance Register
+                    </h3>
+
+                    <h5 class="text-muted">
+
+                        {{ classroom }}
+
+                    </h5>
+
+                    <small>
+
+                        Date :
+                        <strong>{{ register.attendance_date }}</strong>
+
+                    </small>
+
+                </div>
+
+                <div class="col-md-4 text-end">
+
+                    <button
+                        type="button"
+                        class="btn btn-success"
+                        onclick="markAll('Present')">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Mark All Present
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="markAll('Absent')">
+
+                        <i class="bi bi-x-circle-fill"></i>
+
+                        Mark All Absent
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow bg-primary text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Students</h5>
+
+                    <h2 id="totalStudents">
+
+                        {{ students|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>Present</h5>
+
+                    <h2 id="presentCount">
+
+                        {{ students|length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow bg-danger text-white">
+
+                <div class="card-body text-center">
+
+                    <h5>Absent</h5>
+
+                    <h2 id="absentCount">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card border-0 shadow bg-warning">
+
+                <div class="card-body text-center">
+
+                    <h5>Late</h5>
+
+                    <h2 id="lateCount">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="card shadow-sm border-0 mb-3">
+
+        <div class="card-body">
+
+            <input
+
+                id="searchStudent"
+
+                class="form-control"
+
+                placeholder="Search admission number or student name...">
+
+        </div>
+
+    </div>
+
+    <!-- ATTENDANCE -->
+
+    <form method="POST"
+          action="{% url 'attendance:save_attendance' classroom.id %}">
+
+        {% csrf_token %}
+
+        <div class="card shadow border-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-dark">
+
+                    <tr>
+
+                        <th width="60">#</th>
+
+                        <th width="150">
+
+                            Admission
+
+                        </th>
+
+                        <th>
+
+                            Student Name
+
+                        </th>
+
+                        <th class="text-center">
+
+                            Attendance
+
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for student in students %}
+
+                    <tr class="student-row">
+
+                        <td>
+
+                            {{ forloop.counter }}
+
+                        </td>
+
+                        <td class="searchable">
+
+                            {{ student.admission_number }}
+
+                        </td>
+
+                        <td class="searchable">
+
+                            {{ student.first_name }}
+
+                            {{ student.last_name }}
+
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex justify-content-center gap-4">
+
+                                <label>
+
+                                    <input
+                                        class="attendance-radio"
+                                        type="radio"
+                                        name="student_{{ student.id }}"
+                                        value="Present"
+                                        checked>
+
+                                    🟢 Present
+
+                                </label>
+
+                                <label>
+
+                                    <input
+                                        class="attendance-radio"
+                                        type="radio"
+                                        name="student_{{ student.id }}"
+                                        value="Absent">
+
+                                    🔴 Absent
+
+                                </label>
+
+                                <label>
+
+                                    <input
+                                        class="attendance-radio"
+                                        type="radio"
+                                        name="student_{{ student.id }}"
+                                        value="Late">
+
+                                    🟡 Late
+
+                                </label>
+
+                                <label>
+
+                                    <input
+                                        class="attendance-radio"
+                                        type="radio"
+                                        name="student_{{ student.id }}"
+                                        value="Excused">
+
+                                    🔵 Excused
+
+                                </label>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <button class="btn btn-primary btn-lg px-5">
+
+                <i class="bi bi-save-fill"></i>
+
+                Save Attendance
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+const search=document.getElementById("searchStudent");
+
+search.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+document.querySelectorAll(".student-row").forEach(function(row){
+
+let text=row.innerText.toLowerCase();
+
+row.style.display=text.includes(value)?"":"none";
+
+});
+
+});
+
+function markAll(status){
+
+document.querySelectorAll("input[value='"+status+"']").forEach(function(item){
+
+item.checked=true;
+
+});
+
+updateCounts();
+
+}
+
+document.querySelectorAll(".attendance-radio").forEach(function(item){
+
+item.addEventListener("change",updateCounts);
+
+});
+
+function updateCounts(){
+
+let present=0;
+let absent=0;
+let late=0;
+
+document.querySelectorAll(".student-row").forEach(function(row){
+
+if(row.style.display==="none") return;
+
+let checked=row.querySelector("input[type=radio]:checked").value;
+
+if(checked==="Present") present++;
+
+if(checked==="Absent") absent++;
+
+if(checked==="Late") late++;
+
+});
+
+document.getElementById("presentCount").innerHTML=present;
+document.getElementById("absentCount").innerHTML=absent;
+document.getElementById("lateCount").innerHTML=late;
+
+}
+
+updateCounts();
+
+</script>
+
+{% endblock %}

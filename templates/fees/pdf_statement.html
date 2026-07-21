@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<style>
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+font-size:13px;
+color:#333;
+}
+
+.header{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo{
+height:90px;
+}
+
+h2{
+margin:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+table th,
+table td{
+border:1px solid #ddd;
+padding:8px;
+}
+
+th{
+background:#0d6efd;
+color:white;
+}
+
+.summary{
+margin-top:20px;
+}
+
+.summary td{
+padding:10px;
+}
+
+.footer{
+margin-top:60px;
+}
+
+.signature{
+width:45%;
+display:inline-block;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+{% if school_logo %}
+<img src="{{ school_logo }}" class="logo">
+{% endif %}
+
+<h2>{{ school.school_name }}</h2>
+
+<p>
+
+{{ school.address }}
+
+<br>
+
+{{ school.phone }}
+
+<br>
+
+{{ school.email }}
+
+</p>
+
+<h3>FEE STATEMENT</h3>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>Admission No</th>
+
+<td>{{ fee.student.admission_number }}</td>
+
+<th>Student</th>
+
+<td>
+
+{{ fee.student.first_name }}
+
+{{ fee.student.last_name }}
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Class</th>
+
+<td>{{ fee.student.classroom }}</td>
+
+<th>Term</th>
+
+<td>{{ fee.term }}</td>
+
+</tr>
+
+<tr>
+
+<th>Academic Year</th>
+
+<td>{{ fee.academic_year }}</td>
+
+<th>Status</th>
+
+<td>{{ fee.status }}</td>
+
+</tr>
+
+</table>
+
+<h3>Fee Summary</h3>
+
+<table>
+
+<tr>
+
+<th>Total Fee</th>
+
+<th>Paid</th>
+
+<th>Balance</th>
+
+</tr>
+
+<tr>
+
+<td>KES {{ fee.total_fee }}</td>
+
+<td>KES {{ fee.amount_paid }}</td>
+
+<td>KES {{ fee.balance }}</td>
+
+</tr>
+
+</table>
+
+<h3>Payment History</h3>
+
+<table>
+
+<tr>
+
+<th>Date</th>
+
+<th>Receipt</th>
+
+<th>Method</th>
+
+<th>Amount</th>
+
+</tr>
+
+{% for payment in payments %}
+
+<tr>
+
+<td>{{ payment.payment_date|date:"d M Y" }}</td>
+
+<td>{{ payment.receipt_number }}</td>
+
+<td>{{ payment.payment_method }}</td>
+
+<td>KES {{ payment.amount }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">
+
+No payments recorded.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="footer">
+
+<div class="signature">
+
+_________________________
+
+<br>
+
+Bursar
+
+</div>
+
+<div class="signature" style="float:right;">
+
+_________________________
+
+<br>
+
+Parent / Guardian
+
+</div>
+
+</div>
+
+</body>
+
+</html>

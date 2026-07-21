@@ -1,0 +1,214 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Attendance History{% endblock %}
+{% block page_title %}Attendance History{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 bg-primary text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_registers }}</h2>
+                <small>Registers</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow border-0 bg-success text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_present }}</h2>
+                <small>Present</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card shadow border-0 bg-danger text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_absent }}</h2>
+                <small>Absent</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card shadow border-0 bg-warning">
+            <div class="card-body text-center">
+                <h2>{{ total_late }}</h2>
+                <small>Late</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card shadow border-0 bg-info text-white">
+            <div class="card-body text-center">
+                <h2>{{ total_excused }}</h2>
+                <small>Excused</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+Attendance Registers
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<form method="get" class="row mb-4">
+
+<div class="col-md-4">
+
+<select
+name="class"
+class="form-select">
+
+<option value="">All Classes</option>
+
+{% for class in classes %}
+
+<option
+value="{{ class.id }}"
+{% if request.GET.class == class.id|stringformat:"s" %}
+selected
+{% endif %}
+>
+
+{{ class }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="col-md-3">
+
+<input
+type="date"
+name="date"
+class="form-control"
+value="{{ request.GET.date }}">
+
+</div>
+
+<div class="col-md-2">
+
+<button
+class="btn btn-primary w-100">
+
+Filter
+
+</button>
+
+</div>
+
+<div class="col-md-3 text-end">
+
+<a
+href="{% url 'attendance:history' %}"
+class="btn btn-secondary">
+
+Reset
+
+</a>
+
+</div>
+
+</form>
+
+<div class="table-responsive">
+
+<table class="table table-hover table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Date</th>
+<th>Class</th>
+<th>Students</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for register in registers %}
+
+<tr>
+
+<td>
+
+{{ register.attendance_date }}
+
+</td>
+
+<td>
+
+{{ register.classroom }}
+
+</td>
+
+<td>
+
+{{ register.records.count }}
+
+</td>
+
+<td>
+
+<a
+href="{% url 'attendance:view_register' register.id %}"
+class="btn btn-primary btn-sm">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4" class="text-center">
+
+No attendance found.
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Student Ledger{% endblock %}
+{% block page_title %}Financial Ledger{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+{{ fee.student }}
+
+</h4>
+
+<p class="mb-0">
+
+{{ fee.academic_year }} |
+{{ fee.term }}
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Date</th>
+
+<th>Description</th>
+
+<th>Debit</th>
+
+<th>Credit</th>
+
+<th>Running Balance</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in ledger %}
+
+<tr>
+
+<td>
+
+{% if row.date %}
+
+{{ row.date|date:"d M Y" }}
+
+{% else %}
+
+-
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ row.description }}
+
+</td>
+
+<td class="text-danger">
+
+{% if row.debit %}
+
+KES {{ row.debit }}
+
+{% endif %}
+
+</td>
+
+<td class="text-success">
+
+{% if row.credit %}
+
+KES {{ row.credit }}
+
+{% endif %}
+
+</td>
+
+<td class="fw-bold">
+
+KES {{ row.balance }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

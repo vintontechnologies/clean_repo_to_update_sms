@@ -1,0 +1,342 @@
+{% extends "student_portal/base.html" %}
+
+{% block title %}
+My Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h2 class="fw-bold text-primary">
+
+                        <i class="bi bi-calendar-check-fill"></i>
+
+                        My Attendance
+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+
+                        View your daily attendance records and attendance summary.
+
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-end">
+
+                    <button
+                        onclick="window.print();"
+                        class="btn btn-dark">
+
+                        <i class="bi bi-printer"></i>
+
+                        Print
+
+                    </button>
+
+                    <a href="#"
+                       class="btn btn-danger">
+
+                        <i class="bi bi-file-earmark-pdf"></i>
+
+                        PDF
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-check-circle-fill fs-1"></i>
+
+                    <h2 class="mt-2">
+
+                        {{ present }}
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Present
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 bg-danger text-white">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-x-circle-fill fs-1"></i>
+
+                    <h2 class="mt-2">
+
+                        {{ absent }}
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Absent
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 bg-warning text-dark">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-clock-fill fs-1"></i>
+
+                    <h2 class="mt-2">
+
+                        {{ late }}
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Late
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow border-0 bg-info text-white">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-file-earmark-medical-fill fs-1"></i>
+
+                    <h2 class="mt-2">
+
+                        {{ excused }}
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Excused
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Attendance Percentage -->
+
+    <div class="card shadow border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between">
+
+                <h5>
+
+                    Attendance Percentage
+
+                </h5>
+
+                <strong>
+
+                    {{ percentage }}%
+
+                </strong>
+
+            </div>
+
+            <div class="progress mt-3" style="height:28px;">
+
+                <div class="progress-bar bg-success"
+
+                     role="progressbar"
+
+                     style="width: {{ percentage }}%;">
+
+                    {{ percentage }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Attendance Table -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                Attendance History
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-bordered align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Date</th>
+
+                            <th>Class</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for record in records %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ forloop.counter }}
+
+                            </td>
+
+                            <td>
+
+                                {{ record.register.attendance_date }}
+
+                            </td>
+
+                            <td>
+
+                                {{ record.register.classroom }}
+
+                            </td>
+
+                            <td>
+
+                                {% if record.status == "Present" %}
+
+                                    <span class="badge bg-success">
+
+                                        Present
+
+                                    </span>
+
+                                {% elif record.status == "Absent" %}
+
+                                    <span class="badge bg-danger">
+
+                                        Absent
+
+                                    </span>
+
+                                {% elif record.status == "Late" %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        Late
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-info">
+
+                                        Excused
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="4" class="text-center text-muted">
+
+                                No attendance records available.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

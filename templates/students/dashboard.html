@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Dashboard</title>
+</head>
+
+
+<body>
+
+
+<h1>
+Welcome {{ request.user.first_name }}
+{{ request.user.last_name }}
+</h1>
+
+
+<hr>
+
+
+<p>
+Admission Number:
+{{ request.user.username }}
+</p>
+
+
+<p>
+You have successfully logged in.
+</p>
+
+
+<a href="/password-change/">
+Change Password
+</a>
+
+
+</body>
+
+</html>

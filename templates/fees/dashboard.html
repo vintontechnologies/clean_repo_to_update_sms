@@ -1,0 +1,290 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Fees Dashboard{% endblock %}
+{% block page_title %}Fees Management{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-wallet2 text-primary"></i>
+                Fees Dashboard
+            </h2>
+
+            <p class="text-muted mb-0">
+                Monitor school fee collection, balances and payments.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+            <a href="{% url 'fees:student_fee_list' %}"
+               class="btn btn-primary">
+                <i class="bi bi-people-fill"></i>
+                Student Fees
+            </a>
+
+            <a href="{% url 'fees:add_payment' %}"
+               class="btn btn-success">
+                <i class="bi bi-cash-stack"></i>
+                Record Payment
+            </a>
+
+            <a href="{% url 'fees:payments' %}"
+               class="btn btn-dark">
+                <i class="bi bi-clock-history"></i>
+                Payment History
+            </a>
+
+            <a href="{% url 'fees:generate_fees' %}"
+               class="btn btn-warning">
+                <i class="bi bi-arrow-repeat"></i>
+                Generate Fees
+            </a>
+
+            <a href="{% url 'fees:categories' %}"
+               class="btn btn-info text-white">
+                <i class="bi bi-tags-fill"></i>
+                Fee Categories
+            </a>
+
+            <a href="{% url 'fees:structure_list' %}"
+               class="btn btn-secondary">
+                <i class="bi bi-building"></i>
+                Fee Structure
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-bank text-primary display-5"></i>
+                    <p class="text-muted mt-2 mb-1">Expected Fees</p>
+                    <h3 class="fw-bold text-primary">
+                        KES {{ total_expected }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-cash-coin text-success display-5"></i>
+                    <p class="text-muted mt-2 mb-1">Collected</p>
+                    <h3 class="fw-bold text-success">
+                        KES {{ total_paid }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-exclamation-circle text-danger display-5"></i>
+                    <p class="text-muted mt-2 mb-1">Outstanding</p>
+                    <h3 class="fw-bold text-danger">
+                        KES {{ total_balance }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-info display-5"></i>
+                    <p class="text-muted mt-2 mb-1">Students</p>
+                    <h3 class="fw-bold">
+                        {{ total_students }}
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Collection Progress -->
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-header bg-white">
+            <strong>
+                <i class="bi bi-graph-up-arrow"></i>
+                Fee Collection Progress
+            </strong>
+        </div>
+
+        <div class="card-body">
+
+            <div class="progress" style="height:30px;">
+
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width: {{ collection_percentage }}%;">
+
+                    {{ collection_percentage }}%
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Payment Status + Recent Payments -->
+    <div class="row mt-4">
+
+        <!-- Payment Status -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-success text-white">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Payment Status
+                </div>
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-success fs-6">
+                            Paid
+                        </span>
+                        <strong>{{ paid_students }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-warning text-dark fs-6">
+                            Partial
+                        </span>
+                        <strong>{{ partial_students }}</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="badge bg-danger fs-6">
+                            Pending
+                        </span>
+                        <strong>{{ pending_students }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Payments -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+                    <span>
+                        <i class="bi bi-clock-history"></i>
+                        Recent Payments
+                    </span>
+
+                    <a href="{% url 'fees:payments' %}"
+                       class="btn btn-light btn-sm">
+                        View All
+                    </a>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover table-striped align-middle">
+
+                            <thead class="table-light">
+
+                                <tr>
+                                    <th>Receipt</th>
+                                    <th>Student</th>
+                                    <th>Method</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                {% for payment in recent_payments %}
+
+                                <tr>
+
+                                    <td>
+                                        <strong>{{ payment.receipt_number }}</strong>
+                                    </td>
+
+                                    <td>
+                                        {{ payment.student_fee.student }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            {{ payment.payment_method }}
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-bold text-success">
+                                        KES {{ payment.amount }}
+                                    </td>
+
+                                    <td>
+                                        {{ payment.payment_date|date:"d M Y H:i" }}
+                                    </td>
+
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+
+                                    <td colspan="5" class="text-center py-5 text-muted">
+
+                                        <i class="bi bi-wallet2 display-4"></i>
+
+                                        <br><br>
+
+                                        No payments recorded yet.
+
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

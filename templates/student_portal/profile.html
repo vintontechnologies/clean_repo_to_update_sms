@@ -1,0 +1,328 @@
+{% extends "student_portal/base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+
+                <i class="bi bi-person-circle text-primary"></i>
+
+                My Profile
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                View your personal information.
+
+            </p>
+
+        </div>
+
+        <a href="{% url 'student_portal:dashboard' %}"
+           class="btn btn-outline-primary">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+
+    <div class="row">
+
+        <!-- Passport -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    {% if student.passport %}
+
+                        <img src="{{ student.passport.url }}"
+                             class="rounded-circle border shadow-sm mb-3"
+                             width="180"
+                             height="180"
+                             style="object-fit:cover;">
+
+                    {% else %}
+
+                        <i class="bi bi-person-circle text-secondary"
+                           style="font-size:180px;"></i>
+
+                    {% endif %}
+
+                    <h4 class="fw-bold">
+
+                        {{ student.first_name }}
+                        {{ student.last_name }}
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        {{ student.admission_number }}
+
+                    </p>
+
+                    <span class="badge bg-success">
+
+                        {{ student.status }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Student Information -->
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    Student Information
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Admission Number
+
+                            </label>
+
+                            <h6>{{ student.admission_number }}</h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Full Name
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.first_name }}
+                                {{ student.last_name }}
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Gender
+
+                            </label>
+
+                            <h6>{{ student.gender }}</h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Date of Birth
+
+                            </label>
+
+                            <h6>{{ student.date_of_birth }}</h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Class
+
+                            </label>
+
+                            <h6>{{ student.classroom }}</h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Status
+
+                            </label>
+
+                            <h6>
+
+                                <span class="badge bg-success">
+
+                                    {{ student.status }}
+
+                                </span>
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Academic Year
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.classroom.academic_year }}
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Stream
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.classroom }}
+
+                            </h6>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Guardian Information -->
+
+            <div class="card shadow border-0 mt-4">
+
+                <div class="card-header bg-success text-white">
+
+                    <i class="bi bi-people"></i>
+
+                    Parent / Guardian
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Parent / Guardian
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.parent_name|default:"Not Available" }}
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Phone Number
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.parent_phone|default:"Not Available" }}
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Email
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.parent_email|default:"Not Available" }}
+
+                            </h6>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="text-muted">
+
+                                Address
+
+                            </label>
+
+                            <h6>
+
+                                {{ student.address|default:"Not Available" }}
+
+                            </h6>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

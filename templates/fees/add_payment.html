@@ -1,0 +1,41 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Record Payment{% endblock %}
+{% block page_title %}Record Fee Payment{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header">
+        <h4>Record Fee Payment</h4>
+    </div>
+
+    <div class="card-body">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn btn-success">
+
+                Save Payment
+
+            </button>
+
+            <a href="{% url 'fees:payments' %}"
+               class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

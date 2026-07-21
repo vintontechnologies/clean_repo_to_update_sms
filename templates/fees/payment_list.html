@@ -1,0 +1,248 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Fee Payments{% endblock %}
+{% block page_title %}Fee Payments{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                <i class="bi bi-cash-stack text-success"></i>
+                Fee Payments
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and manage all student fee payments.
+            </p>
+
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a href="{% url 'fees:add_payment' %}"
+               class="btn btn-success">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Record Payment
+
+            </a>
+
+            <a href="{% url 'fees:dashboard' %}"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <form method="get">
+
+                <div class="row g-2">
+
+                    <div class="col-md-10">
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Search by Admission Number..."
+                            value="{{ search }}">
+
+                    </div>
+
+                    <div class="col-md-2 d-grid">
+
+                        <button class="btn btn-primary">
+
+                            <i class="bi bi-search"></i>
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Payments -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white">
+
+            <strong>
+
+                Payment History
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Receipt</th>
+                            <th>Admission No.</th>
+                            <th>Student</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Date</th>
+                            <th class="text-center">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for payment in payments %}
+
+                        <tr>
+
+                            <td>
+
+                                <a href="{% url 'fees:payment_receipt' payment.pk %}"
+                                   class="fw-bold text-decoration-none">
+
+                                    {{ payment.receipt_number }}
+
+                                </a>
+
+                            </td>
+
+                            <td>
+
+                                {{ payment.student_fee.student.admission_number }}
+
+                            </td>
+
+                            <td>
+
+                                {{ payment.student_fee.student.first_name }}
+                                {{ payment.student_fee.student.last_name }}
+
+                            </td>
+
+                            <td class="fw-bold text-success">
+
+                                KES {{ payment.amount }}
+
+                            </td>
+
+                            <td>
+
+                                {% if payment.payment_method == "Cash" %}
+
+                                    <span class="badge bg-success">
+
+                                        Cash
+
+                                    </span>
+
+                                {% elif payment.payment_method == "Mpesa" %}
+
+                                    <span class="badge bg-primary">
+
+                                        M-Pesa
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-dark">
+
+                                        Bank
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ payment.payment_date|date:"d M Y H:i" }}
+
+                            </td>
+
+                            <td class="text-center">
+
+                                <a href="{% url 'fees:payment_receipt' payment.pk %}"
+                                   class="btn btn-sm btn-outline-primary">
+
+                                    <i class="bi bi-printer"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center py-5">
+
+                                <i class="bi bi-wallet2 display-4 text-muted"></i>
+
+                                <br><br>
+
+                                <h5 class="text-muted">
+
+                                    No fee payments recorded.
+
+                                </h5>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

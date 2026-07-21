@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}
+        Student Portal
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+            overflow-x:hidden;
+        }
+
+        .sidebar{
+            min-height:100vh;
+            background:#0d6efd;
+        }
+
+        .profile-image{
+            width:110px;
+            height:110px;
+            object-fit:cover;
+            border-radius:50%;
+            border:4px solid #fff;
+        }
+
+        .sidebar a{
+            display:block;
+            color:#fff;
+            text-decoration:none;
+            padding:14px 22px;
+            transition:.3s;
+            font-weight:500;
+        }
+
+        .sidebar a i{
+            width:24px;
+            margin-right:8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active{
+            background:rgba(255,255,255,.18);
+            color:#fff;
+            border-left:4px solid #fff;
+        }
+
+        .content-area{
+            min-height:100vh;
+        }
+
+        .navbar{
+            border-bottom:1px solid #e9ecef;
+        }
+
+        footer{
+            margin-top:40px;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <div class="col-lg-2 col-md-3 sidebar p-0">
+
+            <div class="text-center py-4">
+
+                {% if student.passport %}
+                    <img src="{{ student.passport.url }}"
+                         class="profile-image">
+                {% else %}
+                    <i class="bi bi-person-circle text-white"
+                       style="font-size:90px;"></i>
+                {% endif %}
+
+                <h5 class="text-white mt-3 mb-1">
+                    {{ student.first_name }} {{ student.last_name }}
+                </h5>
+
+                <small class="text-light">
+                    {{ student.admission_number }}
+                </small>
+
+            </div>
+
+            <hr class="text-white">
+
+            <a href="{% url 'student_portal:dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'student_portal:subjects' %}"
+               class="{% if request.resolver_match.url_name == 'subjects' %}active{% endif %}">
+                <i class="bi bi-book"></i>
+                My Subjects
+            </a>
+
+            <a href="{% url 'student_portal:results' %}"
+               class="{% if request.resolver_match.url_name == 'results' %}active{% endif %}">
+                <i class="bi bi-journal-check"></i>
+                Results
+            </a>
+
+            <a href="{% url 'student_portal:report_card' %}"
+               class="{% if request.resolver_match.url_name == 'report_card' %}active{% endif %}">
+                <i class="bi bi-file-earmark-pdf"></i>
+                Report Cards
+            </a>
+
+            <a href="{% url 'student_portal:myattendance' %}"
+               class="{% if request.resolver_match.url_name == 'myattendance' %}active{% endif %}">
+                <i class="bi bi-calendar-check"></i>
+                Attendance
+            </a>
+
+            <a href="{% url 'student_portal:fees' %}"
+               class="{% if request.resolver_match.url_name == 'fees' %}active{% endif %}">
+                <i class="bi bi-wallet2"></i>
+                Fee Statement
+            </a>
+
+            <a href="{% url 'student_portal:profile' %}"
+               class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+                <i class="bi bi-person"></i>
+                My Profile
+            </a>
+
+            <hr class="text-white">
+
+            <a href="{% url 'student_portal:logout' %}">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </a>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="col-lg-10 col-md-9 content-area">
+
+            <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+                <div class="container-fluid">
+
+                    <h4 class="fw-bold mb-0 text-primary">
+                        MATANOMANE ACADEMY
+                    </h4>
+
+                    <div>
+
+                        <span class="badge bg-success fs-6">
+                            {{ student.classroom }}
+                        </span>
+
+                        <span class="badge bg-primary fs-6">
+                            {{ request.user.username }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </nav>
+
+            <div class="container-fluid mt-4">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+                            {{ message }}
+
+                            <button class="btn-close"
+                                    data-bs-dismiss="alert"></button>
+
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block content %}
+                {% endblock %}
+
+                <footer class="text-center">
+
+                    <hr>
+
+                    <p>
+                        © 2026 Matanomane Academy |
+                        School Management System
+                    </p>
+
+                </footer>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

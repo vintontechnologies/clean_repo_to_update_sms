@@ -1,0 +1,525 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}
+Attendance Register
+{% endblock %}
+
+{% block page_title %}
+Attendance Register
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h3 class="mb-1">
+
+                        <i class="bi bi-calendar-check-fill"></i>
+
+                        {{ register.classroom }}
+
+                    </h3>
+
+                    <small>
+
+                        Attendance Register |
+                        {{ register.attendance_date }}
+
+                    </small>
+
+                </div>
+
+                <div>
+
+                    <a href="{% url 'attendance:history' %}"
+                       class="btn btn-light">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-primary text-white">
+
+                <div class="card-body text-center">
+
+                    <h2 id="totalStudents">
+
+                        {{ records|length }}
+
+                    </h2>
+
+                    <small>Total Students</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-success text-white">
+
+                <div class="card-body text-center">
+
+                    <h2 id="presentCount">0</h2>
+
+                    <small>Present</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-danger text-white">
+
+                <div class="card-body text-center">
+
+                    <h2 id="absentCount">0</h2>
+
+                    <small>Absent</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-warning">
+
+                <div class="card-body text-center">
+
+                    <h2 id="lateCount">0</h2>
+
+                    <small>Late</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-info text-white">
+
+                <div class="card-body text-center">
+
+                    <h2 id="excusedCount">0</h2>
+
+                    <small>Excused</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card border-0 shadow bg-dark text-white">
+
+                <div class="card-body text-center">
+
+                    <h2 id="attendanceRate">0%</h2>
+
+                    <small>Attendance Rate</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Controls -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-lg-8">
+
+                    <button
+                        type="button"
+                        class="btn btn-success"
+                        onclick="setAll('Present')">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Mark All Present
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="setAll('Absent')">
+
+                        <i class="bi bi-x-circle-fill"></i>
+
+                        Mark All Absent
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-warning"
+                        onclick="setAll('Late')">
+
+                        <i class="bi bi-clock-fill"></i>
+
+                        Mark All Late
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-info text-white"
+                        onclick="setAll('Excused')">
+
+                        <i class="bi bi-file-earmark-check-fill"></i>
+
+                        Mark All Excused
+
+                    </button>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <input
+                        type="text"
+                        id="searchStudent"
+                        class="form-control"
+                        placeholder="Search by admission or student name">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Attendance Table -->
+
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-dark sticky-top">
+
+                        <tr>
+
+                            <th width="60">#</th>
+
+                            <th>Admission No.</th>
+
+                            <th>Student Name</th>
+
+                            <th width="220">Attendance Status</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        {% for record in records %}
+
+                        <tr class="student-row">
+
+                            <td>
+
+                                {{ forloop.counter }}
+
+                            </td>
+
+                            <td>
+
+                                <strong>
+
+                                    {{ record.student.admission_number }}
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ record.student.first_name }}
+
+                                {{ record.student.last_name }}
+
+                            </td>
+
+                            <td>
+
+                                <select
+                                    name="student_{{ record.student.id }}"
+                                    class="form-select attendance-status">
+
+                                    <option value="Present"
+                                    {% if record.status == "Present" %}selected{% endif %}>
+                                        ✅ Present
+                                    </option>
+
+                                    <option value="Absent"
+                                    {% if record.status == "Absent" %}selected{% endif %}>
+                                        ❌ Absent
+                                    </option>
+
+                                    <option value="Late"
+                                    {% if record.status == "Late" %}selected{% endif %}>
+                                        ⏰ Late
+                                    </option>
+
+                                    <option value="Excused"
+                                    {% if record.status == "Excused" %}selected{% endif %}>
+                                        📄 Excused
+                                    </option>
+
+                                </select>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="4" class="text-center text-muted py-5">
+
+                                No attendance records found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+
+                    <div>
+
+                        <a href="{% url 'attendance:export_excel' register.id %}"
+                           class="btn btn-success">
+
+                            <i class="bi bi-file-earmark-excel"></i>
+
+                            Excel
+
+                        </a>
+
+                        <a href="{% url 'attendance:export_pdf' register.id %}"
+                           class="btn btn-danger">
+
+                            <i class="bi bi-file-earmark-pdf"></i>
+
+                            PDF
+
+                        </a>
+
+                        <button
+                            type="button"
+                            onclick="window.print();"
+                            class="btn btn-dark">
+
+                            <i class="bi bi-printer"></i>
+
+                            Print
+
+                        </button>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary btn-lg">
+
+                        <i class="bi bi-save"></i>
+
+                        Update Attendance
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function updateColor(select){
+
+    select.classList.remove(
+        "border-success",
+        "border-danger",
+        "border-warning",
+        "border-info"
+    );
+
+    switch(select.value){
+
+        case "Present":
+            select.classList.add("border-success");
+            break;
+
+        case "Absent":
+            select.classList.add("border-danger");
+            break;
+
+        case "Late":
+            select.classList.add("border-warning");
+            break;
+
+        case "Excused":
+            select.classList.add("border-info");
+            break;
+
+    }
+
+}
+
+function updateSummary(){
+
+    let present=0;
+    let absent=0;
+    let late=0;
+    let excused=0;
+
+    const items=document.querySelectorAll(".attendance-status");
+
+    items.forEach(function(item){
+
+        if(item.value==="Present") present++;
+        if(item.value==="Absent") absent++;
+        if(item.value==="Late") late++;
+        if(item.value==="Excused") excused++;
+
+    });
+
+    let total=items.length;
+
+    document.getElementById("presentCount").innerHTML=present;
+    document.getElementById("absentCount").innerHTML=absent;
+    document.getElementById("lateCount").innerHTML=late;
+    document.getElementById("excusedCount").innerHTML=excused;
+
+    let percent=0;
+
+    if(total>0){
+
+        percent=((present/total)*100).toFixed(1);
+
+    }
+
+    document.getElementById("attendanceRate").innerHTML=percent+"%";
+
+}
+
+function setAll(status){
+
+    document.querySelectorAll(".attendance-status").forEach(function(item){
+
+        item.value=status;
+
+        updateColor(item);
+
+    });
+
+    updateSummary();
+
+}
+
+document.querySelectorAll(".attendance-status").forEach(function(item){
+
+    updateColor(item);
+
+    item.addEventListener("change",function(){
+
+        updateColor(item);
+
+        updateSummary();
+
+    });
+
+});
+
+updateSummary();
+
+document.getElementById("searchStudent").addEventListener("keyup",function(){
+
+    let value=this.value.toLowerCase();
+
+    document.querySelectorAll(".student-row").forEach(function(row){
+
+        row.style.display=row.innerText.toLowerCase().includes(value)
+            ? ""
+            : "none";
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

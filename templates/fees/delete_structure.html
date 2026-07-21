@@ -1,0 +1,101 @@
+{% extends "admin_dashboard/base.html" %}
+
+{% block title %}Delete Fee Structure{% endblock %}
+
+{% block page_title %}Delete Fee Structure{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h4>Delete Fee Structure</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+Are you sure you want to delete this fee structure?
+
+</p>
+
+<ul class="list-group mb-4">
+
+<li class="list-group-item">
+
+<b>Academic Year:</b>
+
+{{ structure.academic_year }}
+
+</li>
+
+<li class="list-group-item">
+
+<b>Term:</b>
+
+{{ structure.term }}
+
+</li>
+
+<li class="list-group-item">
+
+<b>Class:</b>
+
+{{ structure.classroom }}
+
+</li>
+
+<li class="list-group-item">
+
+<b>Category:</b>
+
+{{ structure.category }}
+
+</li>
+
+<li class="list-group-item">
+
+<b>Amount:</b>
+
+KES {{ structure.amount }}
+
+</li>
+
+</ul>
+
+<form method="post">
+
+{% csrf_token %}
+
+<button class="btn btn-danger">
+
+Delete
+
+</button>
+
+<a href="{% url 'fees:structure_list' %}"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
