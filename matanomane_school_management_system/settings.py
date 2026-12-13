@@ -1,54 +1,62 @@
 """
-Django settings for matanomane_school_management_system project.
+Django settings for matanomane_school_management_system.
 """
 
-from pathlib import Path
 import os
+from pathlib import Path
 
-# ==========================================================
-# BASE DIRECTORY
-# ==========================================================
+import dj_database_url
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # ==========================================================
-# SECURITY
+# CORE
 # ==========================================================
-SECRET_KEY = "d3$q0%aovj93(!m6(@*8ijewsadhr3ibs+b3m(a_=h=-y@bi=%"
-
-DEBUG = False
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key")
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
+    ".onrender.com",
     "matanomane.vintontechnologies.co.ke",
     "www.matanomane.vintontechnologies.co.ke",
     "localhost",
     "127.0.0.1",
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.onrender.com",
+    "https://matanomane.vintontechnologies.co.ke",
+    "https://www.matanomane.vintontechnologies.co.ke",
+]
+
+# HTTPS hardening (only active on Render, where RENDER=true is set)
+if os.environ.get("RENDER"):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 
 # ==========================================================
-# PRODUCTION SECURITY (cPanel Friendly)
-# ==========================================================
-# Enable these after HTTPS is fully configured.
-
-SECURE_SSL_REDIRECT = False
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
-
-
-# ==========================================================
-# LOGIN SETTINGS
+# AUTH
 # ==========================================================
 LOGIN_URL = "/"
 LOGIN_REDIRECT_URL = "/dashboard/"
 LOGOUT_REDIRECT_URL = "/"
 
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
 
 # ==========================================================
-# INSTALLED APPS
+# APPS
 # ==========================================================
 INSTALLED_APPS = [
-    # Django Apps
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -56,7 +64,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
 
-    # Project Apps
     "accounts",
     "students",
     "teachers",
@@ -76,16 +83,9 @@ INSTALLED_APPS = [
     "core",
 ]
 
-
-# ==========================================================
-# MIDDLEWARE
-# ==========================================================
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-
-    # WhiteNoise serves static files in production
     "whitenoise.middleware.WhiteNoiseMiddleware",
-
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -96,14 +96,11 @@ MIDDLEWARE = [
 
 
 # ==========================================================
-# URLS
+# URLS / TEMPLATES / WSGI
 # ==========================================================
 ROOT_URLCONF = "matanomane_school_management_system.urls"
+WSGI_APPLICATION = "matanomane_school_management_system.wsgi.application"
 
-
-# ==========================================================
-# TEMPLATES
-# ==========================================================
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -122,80 +119,44 @@ TEMPLATES = [
 
 
 # ==========================================================
-# WSGI
+# DATABASE (Neon via DATABASE_URL, SQLite fallback locally)
 # ==========================================================
-WSGI_APPLICATION = "matanomane_school_management_system.wsgi.application"
+_database_url = os.environ.get("DATABASE_URL")
 
-
-# ==========================================================
-# DATABASE
-# ==========================================================
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=_database_url or f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        ssl_require=bool(_database_url),
+    )
 }
-
-
-# ==========================================================
-# PASSWORD VALIDATORS
-# ==========================================================
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
-    },
-    {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
-    },
-]
 
 
 # ==========================================================
 # INTERNATIONALIZATION
 # ==========================================================
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "Africa/Nairobi"
-
 USE_I18N = True
 USE_TZ = True
 
 
 # ==========================================================
-# STATIC FILES
+# STATIC & MEDIA
 # ==========================================================
 STATIC_URL = "/static/"
-
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-]
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Only include a project-level static folder if it exists
+STATICFILES_DIRS = [BASE_DIR / "static"] if (BASE_DIR / "static").is_dir() else []
+
 STORAGES = {
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 
-
-# ==========================================================
-# MEDIA FILES
-# ==========================================================
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-# ==========================================================
-# DEFAULT PRIMARY KEY
-# ==========================================================
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-

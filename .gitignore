@@ -28,3 +28,16 @@ staticfiles/
 
 # OS files
 .DS_Store
+
+
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+db.sqlite3
+staticfiles/
+media/
+tmp/
+*.zip
+.DS_Store
