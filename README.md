@@ -24,7 +24,7 @@ Explore the different interfaces of Matanomane School Management System. Click a
 
 ## 1. Administration Dashboard
 
-\<p align="center">   \<a href="screenshots/admin/dashboard_admin.png">     \<img src="screenshots/admin/dashboard_admin.png" width="100%" alt="Matanomane Administration Dashboard">   \</a>   \<br>   \<em>Centralized administration dashboard for managing school operations.\</em> \</p>
+\<p align="center">   \<a href="https://github.com/vintontechnologies/clean_repo_to_update_sms/blob/main/screenshots/student/fees_payment.png">     \<img src="https://github.com/vintontechnologies/clean_repo_to_update_sms/blob/main/screenshots/student/fees_payment.png" width="100%" alt="Matanomane Administration Dashboard">   \</a>   \<br>   \<em>Centralized administration dashboard for managing school operations.\</em> \</p>
 
 ## 2. Student Portal
 
