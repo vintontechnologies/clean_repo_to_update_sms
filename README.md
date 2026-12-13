@@ -1,91 +1,190 @@
-# 🎓 Matanomane School Management System
+# 🎓 MATANOMANE SCHOOL MANAGEMENT SYSTEM
 
-A modern, comprehensive, and scalable School Management System built with **Django**. The system streamlines school administration, student management, academic records, examinations, reporting, and student self-service through a secure portal.
+\<p align="center">   \<strong>A Modern, Integrated School Management Platform\</strong>   \<br>   Simplifying school administration, academic management, examinations, and student services through one centralized system. \</p>
 
-![Python](https://img.shields.io/badge/Python-3.14-blue)
-![Django](https://img.shields.io/badge/Django-6.0-success)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+\<p align="center">   \<a href="[https://matanomane-sms.onrender.com/](https://matanomane-sms.onrender.com/)">     \<img src="[https://img.shields.io/badge/LIVE_DEMO-Visit_Application-2ea44f?style=for-the-badge](https://img.shields.io/badge/LIVE_DEMO-Visit_Application-2ea44f?style=for-the-badge)" alt="Live Demo">   \</a>   \<a href="[https://matanomane-sms.onrender.com/admin_dashboard/](https://matanomane-sms.onrender.com/admin_dashboard/)">     \<img src="[https://img.shields.io/badge/ADMIN-Open_Dashboard-2563eb?style=for-the-badge](https://img.shields.io/badge/ADMIN-Open_Dashboard-2563eb?style=for-the-badge)" alt="Admin Dashboard">   \</a>   \<a href="[https://github.com/vintontechnologies/clean_repo_to_update_sms](https://github.com/vintontechnologies/clean_repo_to_update_sms)">     \<img src="[https://img.shields.io/badge/GITHUB-Source_Code-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GITHUB-Source_Code-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository">   \</a> \</p>
 
----
-
-## 📖 Overview
-
-The **Matanomane School Management System** is designed to simplify day-to-day school operations by providing a centralized platform for administrators, teachers, accountants, parents, and students.
-
-The system offers role-based access, academic management, examination processing, student report generation, and a dedicated student portal.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.14-blue?logo=python](https://img.shields.io/badge/Python-3.14-blue?logo=python)" alt="Python">   \<img src="[https://img.shields.io/badge/Django-6.0-092e20?logo=django](https://img.shields.io/badge/Django-6.0-092e20?logo=django)" alt="Django">   \<img src="[https://img.shields.io/badge/Bootstrap-5-7952b3?logo=bootstrap](https://img.shields.io/badge/Bootstrap-5-7952b3?logo=bootstrap)" alt="Bootstrap">   \<img src="[https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)" alt="MIT License">   \<img src="[https://img.shields.io/badge/Status-Active-success](https://img.shields.io/badge/Status-Active-success)" alt="Active"> \</p>
 
 ---
 
-## ✨ Features
+## 🌐 Live Application
 
-### 👨‍💼 Administration
+| Platform            | Access                                                                                   |
+| :------------------ | :--------------------------------------------------------------------------------------- |
+| 🌍 Main Application | [Launch Matanomane SMS](https://matanomane-sms.onrender.com/)                            |
+| 🛡️ Administration  | [Open Admin Dashboard](https://matanomane-sms.onrender.com/admin_dashboard/)             |
+| 💻 Source Code      | [View GitHub Repository](https://github.com/vintontechnologies/clean_repo_to_update_sms) |
 
-- Student Admission Management
-- Teacher Management
-- Class & Stream Management
-- Subject Management
-- Academic Year & Term Management
-- User Account Management
-- School Settings
-- Role-based Access Control
+---
 
-### 👨‍🏫 Teachers
+# 📸 APPLICATION SHOWCASE
 
-- Subject Allocation
-- Class Allocation
-- Student Assessment
-- Result Entry
-- Performance Tracking
+Explore the different interfaces of Matanomane School Management System. Click any screenshot to view the full-size image.
 
-### 👨‍🎓 Students
+## 1. Administration Dashboard
 
-- Secure Student Login
-- Personal Dashboard
-- View Subjects
-- View Examination Results
-- View Report Cards
-- Change Password
-- Download Academic Reports *(In Progress)*
+\<p align="center">   \<a href="screenshots/admin/dashboard_admin.png">     \<img src="screenshots/admin/dashboard_admin.png" width="100%" alt="Matanomane Administration Dashboard">   \</a>   \<br>   \<em>Centralized administration dashboard for managing school operations.\</em> \</p>
+
+## 2. Student Portal
+
+### Student Login & Dashboard
+
+\<table>
+&#x20; \<tr>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/login.png">
+&#x20;       \<img src="screenshots/student/login.png" width="100%" alt="Student Login">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Student Login\</strong>
+&#x20;   \</td>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/dashboardstudent.png">
+&#x20;       \<img src="screenshots/student/dashboardstudent.png" width="100%" alt="Student Dashboard">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Student Dashboard\</strong>
+&#x20;   \</td>
+&#x20; \</tr>
+\</table>
+
+### Academic Management
+
+\<table>
+&#x20; \<tr>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/subjects.png">
+&#x20;       \<img src="screenshots/student/subjects.png" width="100%" alt="Student Subjects">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Subjects\</strong>
+&#x20;   \</td>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/results.png">
+&#x20;       \<img src="screenshots/student/results.png" width="100%" alt="Examination Results">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Examination Results\</strong>
+&#x20;   \</td>
+&#x20; \</tr>
+&#x20; \<tr>
+&#x20;   \<td colspan="2" align="center">
+&#x20;     \<a href="screenshots/student/reportcard.png">
+&#x20;       \<img src="screenshots/student/reportcard.png" width="80%" alt="Student Academic Report Card">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Academic Report Card\</strong>
+&#x20;   \</td>
+&#x20; \</tr>
+\</table>
+
+### Student Services
+
+\<table>
+&#x20; \<tr>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/profile.png">
+&#x20;       \<img src="screenshots/student/profile.png" width="100%" alt="Student Profile">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Student Profile\</strong>
+&#x20;   \</td>
+&#x20;   \<td width="50%" align="center">
+&#x20;     \<a href="screenshots/student/attedance.png">
+&#x20;       \<img src="screenshots/student/attedance.png" width="100%" alt="Student Attendance">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Attendance\</strong>
+&#x20;   \</td>
+&#x20; \</tr>
+&#x20; \<tr>
+&#x20;   \<td colspan="2" align="center">
+&#x20;     \<a href="screenshots/student/fees%20payment.png">
+&#x20;       \<img src="screenshots/student/fees%20payment.png" width="80%" alt="Student Fee Payments">
+&#x20;     \</a>
+&#x20;     \<br>
+&#x20;     \<strong>Fee Payments\</strong>
+&#x20;   \</td>
+&#x20; \</tr>
+\</table>
+
+---
+
+# ✨ KEY FEATURES
+
+### 🏢 School Administration
+
+- Student admission and management
+- Teacher management
+- Class and stream management
+- Subject management
+- Academic year and term configuration
+- User account management
+- Role-based access control
+- School configuration
 
 ### 📚 Academic Management
 
-- Subject Allocation
-- Teacher Allocation
-- Examination Management
-- Result Processing
-- Automatic Grade Calculation
-- Position Calculation
-- Student Result Summary
+- Teacher and subject allocation
+- Examination management
+- Student assessment and result entry
+- Automatic grade calculation
+- Student position calculation
+- Academic performance tracking
 
-### 📊 Reports
+### 🎓 Student Portal
 
-- Student Report Cards
-- Examination Reports
-- Academic Performance Summary
-- Printable Reports
-- PDF Export *(Coming Soon)*
+- Secure student authentication
+- Personalized student dashboard
+- Subject information
+- Examination results
+- Academic report cards
+- Student profile management
+- Attendance and fee information
 
-### 💰 Finance *(Upcoming)*
+### 📊 Reporting
 
-- Fee Structures
-- Student Fee Statements
-- Payment Tracking
-- Outstanding Balances
-
-### 📅 Attendance *(Upcoming)*
-
-- Daily Attendance
-- Attendance Analytics
-- Attendance Reports
-- Student Attendance Portal
+- Student academic reports
+- Examination reports
+- Performance summaries
+- Printable report cards
 
 ---
 
-# 🏗 Project Structure
+# 🛠️ TECHNOLOGY STACK
 
-```
-matanomane_school_management_system/
+| Technology   | Application                 |
+| :----------- | :-------------------------- |
+| Python       | Backend programming         |
+| Django       | Web framework               |
+| SQLite       | Development database        |
+| MySQL        | Production database support |
+| HTML5        | Web structure               |
+| CSS3         | Styling                     |
+| Bootstrap 5  | Responsive interface        |
+| JavaScript   | Frontend interactions       |
+| Django ORM   | Database operations         |
+| Pillow       | Image processing            |
+| Git & GitHub | Version control             |
+
+---
+
+# 👥 USER ROLES
+
+- Super Administrator
+- School Administrator
+- Teacher
+- Student
+- Parent *(Planned)*
+- Accountant *(Planned)*
+
+---
+
+# 📂 PROJECT STRUCTURE
+
+```text
+clean_repo_to_update_sms/
 │
 ├── accounts/
 ├── students/
@@ -101,258 +200,157 @@ matanomane_school_management_system/
 ├── dashboard/
 ├── student_portal/
 ├── core/
+│
 ├── templates/
-├── media/
 ├── static/
-└── manage.py
+├── media/
+├── screenshots/
+│   ├── admin/
+│   │   └── dashboard_admin.png
+│   └── student/
+│       ├── login.png
+│       ├── dashboardstudent.png
+│       ├── subjects.png
+│       ├── results.png
+│       ├── reportcard.png
+│       ├── profile.png
+│       ├── attedance.png
+│       └── fees payment.png
+│
+├── manage.py
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-# 🛠 Technology Stack
+# 🚀 INSTALLATION & SETUP
 
-- Python 3.14
-- Django 6
-- SQLite *(Development)*
-- MySQL *(Production Ready)*
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-- Django ORM
-- Pillow
-- WeasyPrint *(Planned)*
-- Git & GitHub
-
----
-
-# 🔐 User Roles
-
-- Super Administrator
-- School Administrator
-- Teacher
-- Student
-- Parent *(Upcoming)*
-- Accountant *(Upcoming)*
-
----
-
-# 📸 Student Portal
-
-Students can:
-
-- Login using Admission Number
-- View Dashboard
-- View Subjects
-- View Examination Results
-- View Academic Report Cards
-- Change Password
-- Logout Securely
-
----
-
-# 📊 Examination Module
-
-Supports:
-
-- Multiple Exam Types
-- Academic Year & Term
-- Subject Results
-- Automatic Grade Generation
-- Remarks
-- Position Calculation
-- Student Result Summary
-
----
-
-# 📄 Report Cards
-
-The system generates professional report cards containing:
-
-- School Information
-- Student Information
-- Subject Results
-- Total Marks
-- Average Marks
-- Grade
-- Position
-- Teacher Remarks
-- Headteacher Remarks
-- Promotion Status
-
----
-
-# 🚀 Installation
-
-## Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Vinnie-kyalo/school_management_SAAS.git
+git clone https://github.com/vintontechnologies/clean_repo_to_update_sms.git
+cd clean_repo_to_update_sms
 ```
 
-```bash
-cd school_management_SAAS
-```
-
----
-
-## Create Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv vinnie_venv
 ```
 
-Linux
+Activate it:
+
+**Linux**
 
 ```bash
 source vinnie_venv/bin/activate
 ```
 
-Windows
+**Windows**
 
 ```bash
 vinnie_venv\Scripts\activate
 ```
 
----
-
-## Install Requirements
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## Apply Migrations
+### 4. Apply migrations
 
 ```bash
-python manage.py makemigrations
 python manage.py migrate
 ```
 
----
-
-## Create Superuser
+### 5. Create an administrator
 
 ```bash
 python manage.py createsuperuser
 ```
 
----
-
-## Run Server
+### 6. Run the application
 
 ```bash
 python manage.py runserver
 ```
 
-Open:
+Visit:
 
-```
-http://127.0.0.1:8000/
-```
+[**http://127.0.0.1:8000/**](http://127.0.0.1:8000/)
 
 ---
 
-# 📌 Current Progress
+# 📈 PROJECT STATUS
 
-### ✅ Completed
-
-- Authentication
-- Student Admission
-- Teacher Management
-- Class Management
-- Subject Allocation
-- Teacher Allocation
-- Student Dashboard
-- Student Subjects
-- Examination Module
-- Student Results
-- Report Cards
-- School Settings
-- Professional UI
-- Print-ready Reports
-
-### 🚧 In Progress
-
-- PDF Report Generation
-- Attendance System
-- Fee Management
-- Parent Portal
-- Notifications
-- SMS & Email Integration
-- Performance Analytics
+| Module                      | Status         |
+| :-------------------------- | :------------- |
+| Authentication              | ✅ Completed    |
+| Student Management          | ✅ Completed    |
+| Teacher Management          | ✅ Completed    |
+| Class Management            | ✅ Completed    |
+| Subject Management          | ✅ Completed    |
+| Examination Management      | ✅ Completed    |
+| Result Processing           | ✅ Completed    |
+| Report Cards                | ✅ Completed    |
+| School Settings             | ✅ Completed    |
+| PDF Report Generation       | 🚧 In Progress |
+| Attendance Enhancements     | 🚧 In Progress |
+| Fee Management Enhancements | 🚧 In Progress |
+| Parent Portal               | 🔜 Planned     |
+| Notifications               | 🔜 Planned     |
+| Performance Analytics       | 🔜 Planned     |
 
 ---
 
-# 📅 Roadmap
+# 🗺️ FUTURE ROADMAP
 
-- PDF Report Cards
-- Attendance Dashboard
-- Fee Payment Portal
-- Parent Portal
-- Timetable Module
-- Library Management
-- SMS Notifications
-- Email Notifications
-- REST API
-- Mobile Application
-- Multi-School SaaS Deployment
+- Multi-school SaaS architecture
+- REST API integration
+- Online fee payments
+- Parent portal
+- Mobile application
+- Timetable management
+- Library management
+- SMS and email notifications
+- Cloud infrastructure improvements
 
 ---
 
-# 🤝 Contributing
+# 🤝 CONTRIBUTING
 
-Contributions are welcome!
+Contributions are welcome.
 
-1. Fork the repository
-2. Create your feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a Pull Request
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit and push your changes.
+5. Submit a Pull Request.
 
 ---
 
-# 📜 License
+# 📜 LICENSE
 
 This project is licensed under the MIT License.
 
 ---
 
-# 👨‍💻 Developer
+# 👨‍💻 DEVELOPER
 
 **Vincent Kyalo**
 
 Software Engineer | Full Stack Django Developer
 
-GitHub:
-https://github.com/Vinnie-kyalo
+[GitHub Profile](https://github.com/vintontechnologies)
 
 ---
 
-## ⭐ Support
-
-If you like this project, don't forget to ⭐ star the repository!
-
-It helps others discover the project and motivates continued development.
-
----
-
-## 🚀 Future Vision
-
-The long-term goal is to transform this project into a **cloud-based multi-tenant School Management SaaS** where multiple schools can securely manage their operations from a single platform.
-
-This includes:
-
-- Multi-school support
-- Online admissions
-- Parent & student mobile apps
-- Online fee payments
-- AI-powered academic analytics
-- Real-time notifications
-- Cloud deployment
-- REST APIs
-- Enterprise-grade security
-
-**Building the future of digital education management.**
+\<p align="center">
+&#x20; \<strong>MATANOMANE SCHOOL MANAGEMENT SYSTEM\</strong>
+&#x20; \<br>
+&#x20; Building practical digital solutions for better school management.
+&#x20; \<br>\<br>
+&#x20; ⭐ If you find this project useful, consider giving it a star!
+\</p>
